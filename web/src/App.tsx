@@ -8,6 +8,7 @@ import { StatisticsPage } from "@/pages/statistics-page"
 import { SettingsPage } from "@/pages/settings-page"
 import { DiaryPage } from "@/pages/diary-page"
 import { NoteReviewPage } from "@/pages/note-review-page"
+import { AIChatPage } from "@/pages/ai-chat-page"
 
 export function App() {
   return (
@@ -21,6 +22,7 @@ export function App() {
           <Route path="cards" element={<CardsPage />} />
           <Route path="diary" element={<DiaryPage />} />
           <Route path="statistics" element={<StatisticsPage />} />
+          <Route path="ai-chat" element={<AIChatPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<PlaceholderPage page="not-found" />} />
         </Route>

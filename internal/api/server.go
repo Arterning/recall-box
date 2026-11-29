@@ -60,4 +60,9 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("GET /api/reviews/stats", s.reviewStats)
 	s.mux.HandleFunc("GET /api/settings", s.getSettings)
 	s.mux.HandleFunc("PUT /api/settings", s.updateSettings)
+	s.mux.HandleFunc("GET /api/ai/conversations", s.listAIConversations)
+	s.mux.HandleFunc("POST /api/ai/conversations", s.createAIConversation)
+	s.mux.HandleFunc("GET /api/ai/conversations/{id}/messages", s.listAIMessages)
+	s.mux.HandleFunc("POST /api/ai/conversations/{id}/messages", s.sendAIMessage)
+	s.mux.HandleFunc("DELETE /api/ai/conversations/{id}", s.deleteAIConversation)
 }

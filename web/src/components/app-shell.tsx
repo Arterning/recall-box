@@ -1,6 +1,7 @@
 import {
   BookOpenText,
   ChartNoAxesColumnIncreasing,
+  MessageCircle,
   Layers3,
   Settings2,
   Brain,
@@ -23,6 +24,7 @@ const navigation = [
   { to: "/review", label: "复习卡片", icon: Brain, badge: "cards" },
   { to: "/diary", label: "日记", icon: NotebookPen },
   { to: "/statistics", label: "统计", icon: ChartNoAxesColumnIncreasing },
+  { to: "/ai-chat", label: "AI \u5bf9\u8bdd", icon: MessageCircle },
   { to: "/settings", label: "设置", icon: Settings2 },
 ]
 

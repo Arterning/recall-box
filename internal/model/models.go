@@ -101,3 +101,18 @@ type AppSetting struct {
 	Value     string    `json:"value" gorm:"type:text;not null"`
 	UpdatedAt time.Time `json:"updatedAt"`
 }
+
+type AIConversation struct {
+	ID        uint      `json:"id" gorm:"primaryKey"`
+	Title     string    `json:"title" gorm:"size:200;not null;default:'新对话'"`
+	CreatedAt time.Time `json:"createdAt"`
+	UpdatedAt time.Time `json:"updatedAt"`
+}
+
+type AIMessage struct {
+	ID             uint      `json:"id" gorm:"primaryKey"`
+	ConversationID uint      `json:"conversationId" gorm:"not null;index"`
+	Role           string    `json:"role" gorm:"size:20;not null"`
+	Content        string    `json:"content" gorm:"type:text;not null"`
+	CreatedAt      time.Time `json:"createdAt"`
+}
