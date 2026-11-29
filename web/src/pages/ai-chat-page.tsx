@@ -83,21 +83,35 @@ export function AIChatPage() {
     if (!content || sending) return
     setError("")
     setSending(true)
+    setDraft("")
+    const optimisticMessage: Message = {
+      id: -Date.now(),
+      conversationId: activeID || 0,
+      role: "user",
+      content,
+      createdAt: new Date().toISOString(),
+    }
+    setMessages((items) => [...items, optimisticMessage])
+    let conversationID = activeID
     try {
-      let conversationID = activeID
       if (!conversationID) {
         const conversation = await api<Conversation>("/api/ai/conversations", { method: "POST" })
         conversationID = conversation.id
         setActiveID(conversationID)
         setConversations((items) => [conversation, ...items])
       }
-      setDraft("")
       const result = await api<{ userMessage: Message; assistantMessage: Message; title: string }>(`/api/ai/conversations/${conversationID}/messages`, { method: "POST", body: JSON.stringify({ content }) })
-      setMessages((items) => [...items, result.userMessage, result.assistantMessage])
+      setMessages((items) => [...items.map((item) => item.id === optimisticMessage.id ? result.userMessage : item), result.assistantMessage])
       setConversations((items) => items.map((item) => item.id === conversationID ? { ...item, title: result.title, updatedAt: result.assistantMessage.createdAt } : item).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)))
     } catch (cause) {
       setError(toErrorMessage(cause, "AI response failed. Your prompt may have been saved; please retry."))
-      if (activeID) await loadMessages(activeID).catch(() => undefined)
+      if (conversationID) {
+        try {
+          const savedMessages = await api<Message[]>(`/api/ai/conversations/${conversationID}/messages`)
+          const savedUserMessage = [...savedMessages].reverse().find((item) => item.role === "user" && item.content === content)
+          if (savedUserMessage) setMessages((items) => items.map((item) => item.id === optimisticMessage.id ? savedUserMessage : item))
+        } catch { /* keep the optimistic message visible */ }
+      }
     } finally { setSending(false) }
   }
 
